@@ -80,7 +80,7 @@ struct NowPlayingView: View {
             .padding(.vertical, -13)
             .accessibilityLabel("Close Now Playing")
             if let label = model.player.sourceLabel {
-                Text(Self.sourceTitle(label))
+                Text(Self.sourceTitle(label).localized)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.65))
                     .multilineTextAlignment(.center)
@@ -462,7 +462,7 @@ private struct BottomBar: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.white.opacity(active ? 1 : 0.7))
-        .accessibilityLabel(label)
+        .accessibilityLabel(label.localized)
         .accessibilityAddTraits(active ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: active)
     }

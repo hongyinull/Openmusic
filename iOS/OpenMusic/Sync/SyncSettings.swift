@@ -322,13 +322,13 @@ private struct KeyCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label {
-                Text(title).foregroundStyle(.primary)
+                Text(title.localized).foregroundStyle(.primary)
             } icon: {
                 Image(systemName: symbol).foregroundStyle(.tint)
             }
             .font(.headline)
             .accessibilityAddTraits(.isHeader)
-            Text(text)
+            Text(text.localized)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if let code {
@@ -355,7 +355,7 @@ private struct ConnectionRow: View {
         LabeledContent("Sync") {
             HStack(spacing: 6) {
                 Circle().fill(color).frame(width: 8, height: 8)
-                Text(text)
+                Text(text.localized)
             }
             .foregroundStyle(.secondary)
         }

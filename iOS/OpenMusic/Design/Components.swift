@@ -129,9 +129,9 @@ struct SectionHeader<Trailing: View>: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 if let subtitle {
-                    Text(subtitle.uppercased()).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
+                    Text(subtitle.localized.uppercased()).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
                 }
-                Text(title).font(.title2.bold()).lineLimit(2)
+                Text(title.localized).font(.title2.bold()).lineLimit(2)
             }
             Spacer(minLength: 8)
             trailing
@@ -160,9 +160,9 @@ struct LinkedSectionHeader: View {
             HStack(alignment: .lastTextBaseline, spacing: 4) {
                 VStack(alignment: .leading, spacing: 2) {
                     if let subtitle {
-                        Text(subtitle.uppercased()).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
+                        Text(subtitle.localized.uppercased()).font(.caption.weight(.semibold)).foregroundStyle(.secondaryText)
                     }
-                    Text(title).font(.title2.bold()).foregroundStyle(.primary).lineLimit(2)
+                    Text(title.localized).font(.title2.bold()).foregroundStyle(.primary).lineLimit(2)
                 }
                 Image(systemName: "chevron.forward").font(.title3.weight(.semibold)).foregroundStyle(.secondaryText)
                 Spacer(minLength: 0)
@@ -416,7 +416,9 @@ struct ItemMenu: View {
         }
     }
 
-    private var saveTitle: String {
+    private var saveTitle: String { englishSaveTitle.localized }
+
+    private var englishSaveTitle: String {
         if case .artist = item { return "Follow" }
         return "Add to Library"
     }

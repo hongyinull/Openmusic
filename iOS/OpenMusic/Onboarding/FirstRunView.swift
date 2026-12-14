@@ -73,7 +73,7 @@ private struct FirstRunPage<Content: View, Actions: View>: View {
                         .padding(.bottom, 20)
                         .accessibilityHidden(true)
                 }
-                Text(title)
+                Text(title.localized)
                     .font(showsHeader && !large ? .largeTitle.bold() : .title2.bold())
                     .multilineTextAlignment(textAlignment)
                     .fixedSize(horizontal: false, vertical: true)
@@ -120,14 +120,14 @@ private struct FirstRunPage<Content: View, Actions: View>: View {
         .toolbar {
             if large, let escape {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(escape.title, action: escape.action).disabled(escapeDisabled)
+                    Button(escape.title.localized, action: escape.action).disabled(escapeDisabled)
                 }
             }
         }
     }
 
     private func explanationText(_ text: String) -> some View {
-        Text(text)
+        Text(text.localized)
             .font(.body)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .center)
@@ -136,7 +136,7 @@ private struct FirstRunPage<Content: View, Actions: View>: View {
     }
 
     private func subtitleText(_ text: String, alignment: TextAlignment) -> some View {
-        Text(text)
+        Text(text.localized)
             .font(.body)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(alignment)
@@ -161,7 +161,7 @@ private struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             ZStack {
-                Text(title).opacity(busy ? 0 : 1)
+                Text(title.localized).opacity(busy ? 0 : 1)
                 if busy { ProgressView() }
             }
             .font(.headline)
@@ -188,7 +188,7 @@ private struct SecondaryButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(title, action: action)
+        Button(title.localized, action: action)
             .font(.body.weight(.medium))
             .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(.rect)
@@ -208,7 +208,7 @@ private struct DoneLabel: View {
     let text: String
     var body: some View {
         Label {
-            Text(text).foregroundStyle(.primary)
+            Text(text.localized).foregroundStyle(.primary)
         } icon: {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
         }
@@ -321,7 +321,7 @@ private struct YouTubeCard: View {
             VStack(alignment: .leading, spacing: 14) {
                 ServiceHeader(id: .youtubeMusic) {
                     switch status {
-                    case .signedIn(let info): DoneLabel(text: "Signed in as \(info.name)")
+                    case .signedIn(let info): DoneLabel(text: String.localized("Signed in as %@", info.name))
                     case .signingIn: Text("Signing in…")
                     case .failed(let message): WarningText(message)
                     case .signedOut:

@@ -6,6 +6,7 @@ options:
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 packages:
   OpenMusic:
     path: ..
@@ -38,6 +39,9 @@ targets:
       path: OpenMusic/Info.plist
       properties:
         CFBundleDisplayName: OpenMusic
+        CFBundleDevelopmentRegion: en
+        # Localizable.xcstrings and zh-Hant.lproj/InfoPlist.strings.
+        CFBundleLocalizations: [en, zh-Hant]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:

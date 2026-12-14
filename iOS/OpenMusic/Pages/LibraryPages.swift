@@ -2,7 +2,9 @@ import OpenMusicCore
 import SwiftUI
 
 extension LibraryKind {
-    var title: String {
+    var title: String { englishTitle.localized }
+
+    private var englishTitle: String {
         switch self {
         case .likedSongs: "Liked Songs"
         case .songs: "Songs"
@@ -255,7 +257,9 @@ struct LibraryListPage: View {
         }
     }
 
-    private var emptyMessage: String {
+    private var emptyMessage: String { englishEmptyMessage.localized }
+
+    private var englishEmptyMessage: String {
         switch kind {
         case .likedSongs: "Songs you like show up here."
         case .playlists: "Playlists you make or save show up here."

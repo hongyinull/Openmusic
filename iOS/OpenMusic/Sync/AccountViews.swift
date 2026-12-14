@@ -80,7 +80,7 @@ struct SignInForm: View {
 
     private func busyLabel(_ title: String) -> some View {
         HStack {
-            Text(title).font(.body.weight(.semibold))
+            Text(title.localized).font(.body.weight(.semibold))
             Spacer()
             if busy { ProgressView() }
         }
@@ -306,7 +306,7 @@ struct WarningText: View {
 
     var body: some View {
         Label {
-            Text(text).foregroundStyle(.primary)
+            Text(text.localized).foregroundStyle(.primary)
         } icon: {
             Image(systemName: symbol).foregroundStyle(.orange)
         }

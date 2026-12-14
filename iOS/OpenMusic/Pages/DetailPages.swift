@@ -52,7 +52,7 @@ private func duration(_ tracks: [Track]) -> String? {
     let total = tracks.compactMap(\.duration).reduce(0, +)
     guard total > 0 else { return nil }
     let minutes = Int(total / 60)
-    return minutes >= 60 ? "\(minutes / 60) hr \(minutes % 60) min" : "\(minutes) min"
+    return minutes >= 60 ? String.localized("%lld hr %lld min", minutes / 60, minutes % 60) : String.localized("%lld min", minutes)
 }
 
 // MARK: Album
@@ -127,7 +127,7 @@ private struct AlbumContent: View {
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.vertical, 14)
                 if !detail.moreByArtist.isEmpty {
-                    SectionHeader(title: "More by \(album.artistLine)").padding(.top, 16).padding(.bottom, 12)
+                    SectionHeader(title: String.localized("More by %@", album.artistLine)).padding(.top, 16).padding(.bottom, 12)
                     Carousel { ForEach(detail.moreByArtist) { MediaCard(item: .album($0)) } }
                 }
             }
@@ -137,6 +137,10 @@ private struct AlbumContent: View {
     }
 
     private func kindLabel(_ kind: AlbumKind) -> String? {
+        englishKindLabel(kind)?.localized
+    }
+
+    private func englishKindLabel(_ kind: AlbumKind) -> String? {
         switch kind {
         case .album: "Album"
         case .single: "Single"
@@ -187,7 +191,7 @@ private struct PlaylistContent: View {
         let isCurrent = model.player.currentContext == context
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
-                CollectionHeader(artwork: playlist.artwork, title: playlist.title, artist: playlist.owner, meta: playlist.trackCount.map { "\($0) songs" },
+                CollectionHeader(artwork: playlist.artwork, title: playlist.title, artist: playlist.owner, meta: playlist.trackCount.map { String.localized("%lld songs", $0) },
                                  placeholder: "music.note.list")
                 PlayShuffleButtons(
                     play: {
@@ -298,7 +302,7 @@ private struct ArtistContent: View {
                 }
                 if let bio = detail.bio, !bio.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
-                        SectionHeader(title: "About \(artist.name)")
+                        SectionHeader(title: String.localized("About %@", artist.name))
                         ExpandableText(text: bio, lineLimit: 5).padding(.horizontal, Metrics.gutter)
                     }
                 }
