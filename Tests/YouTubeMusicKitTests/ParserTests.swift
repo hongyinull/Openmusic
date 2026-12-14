@@ -367,7 +367,7 @@ private extension MediaItem {
 
     @Test func searchParamsPerScope() {
         #expect(InnerTubeClient.searchParams(.all) == nil)
-        #expect(Set(SearchScope.allCases.compactMap(InnerTubeClient.searchParams)).count == 4)
+        #expect(Set(SearchScope.allCases.compactMap(InnerTubeClient.searchParams)).count == 5)
     }
 }
 

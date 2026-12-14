@@ -264,6 +264,7 @@ public final class MockProvider: MusicProvider {
         switch scope {
         case .all: break
         case .songs: results = SearchResults(tracks: Array(tracks.prefix(50)))
+        case .videos: results = SearchResults()
         case .albums: results = SearchResults(albums: albums)
         case .artists: results = SearchResults(artists: artists)
         case .playlists: results = SearchResults(playlists: playlists)

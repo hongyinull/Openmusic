@@ -62,6 +62,7 @@ extension InnerTubeClient {
         switch scope {
         case .all: nil
         case .songs: "EgWKAQIIAWoMEA4QChADEAQQCRAF"
+        case .videos: "EgWKAQIQAWoMEA4QChADEAQQCRAF"
         case .albums: "EgWKAQIYAWoMEA4QChADEAQQCRAF"
         case .artists: "EgWKAQIgAWoMEA4QChADEAQQCRAF"
         case .playlists: "Eg-KAQwIABAAGAAgACgBMABqChAEEAMQCRAFEAo%3D"

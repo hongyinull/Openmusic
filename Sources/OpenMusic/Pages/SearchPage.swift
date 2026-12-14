@@ -38,8 +38,8 @@ private struct SearchScopePicker: View {
     let compact: Bool
     @Environment(AppModel.self) private var model
 
-    /// Five segments, back/forward and the toolbar's margins.
-    static let segmentedMinPageWidth: CGFloat = 560
+    /// Six segments, back/forward and the toolbar's margins.
+    static let segmentedMinPageWidth: CGFloat = 640
 
     var body: some View {
         @Bindable var model = model
@@ -64,6 +64,7 @@ extension SearchScope {
         switch self {
         case .all: "Top Results"
         case .songs: "Songs"
+        case .videos: "Videos"
         case .albums: "Albums"
         case .artists: "Artists"
         case .playlists: "Playlists"
@@ -176,7 +177,7 @@ struct SearchResultsContent: View {
         // The one service this scope's results all came from.
         let scopeService: ProviderID? = switch scope {
         case .all: pageService
-        case .songs: Self.soleProvider(tracks.map(\.provider))
+        case .songs, .videos: Self.soleProvider(tracks.map(\.provider))
         case .albums: Self.soleProvider(albums.map(\.provider))
         case .artists: Self.soleProvider(artists.map(\.provider))
         case .playlists: Self.soleProvider(playlists.map(\.provider))
@@ -222,7 +223,7 @@ struct SearchResultsContent: View {
                                 Carousel(items: playlists.map(MediaItem.playlist)) { MediaCard(item: $0) }
                             }
                         }
-                    case .songs:
+                    case .songs, .videos:
                         TrackListView(tracks: tracks, style: .playlist, context: .init(title: "Search: \(query)"))
                             .padding(.horizontal, Metrics.pageInset - 10)
                             .environment(\.showsServiceMarks, itemMarks)
@@ -602,7 +603,7 @@ private struct SearchSkeleton: View {
                     .padding(.horizontal, Metrics.pageInset)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .clipped()
-                case .songs:
+                case .songs, .videos:
                     VStack(spacing: 0) {
                         ForEach(0..<10, id: \.self) { i in
                             HStack(spacing: 12) {
