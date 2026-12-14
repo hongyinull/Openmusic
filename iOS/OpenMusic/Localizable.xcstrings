@@ -282,6 +282,16 @@
         }
       }
     },
+    "Animated Artwork": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動態封面"
+          }
+        }
+      }
+    },
     "Appears On": {
       "localizations": {
         "zh-Hant": {
@@ -768,6 +778,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "完成"
+          }
+        }
+      }
+    },
+    "Download on Wi-Fi Only": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在 Wi-Fi 下載"
           }
         }
       }
@@ -1818,6 +1838,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示封面"
+          }
+        }
+      }
+    },
+    "Shows Apple Music's animated album covers in Now Playing and on the Lock Screen, when an album has one. Off in Low Power Mode and with Reduce Motion.": {
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "專輯有動態封面時，在播放畫面和鎖定畫面顯示 Apple Music 的動態封面。低耗電模式或開啟「減少動態效果」時會自動關閉。"
           }
         }
       }

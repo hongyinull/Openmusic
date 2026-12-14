@@ -19,13 +19,22 @@ struct NowPlayingView: View {
             // Reopening for a song already sampled starts on its colors, not a fade from gray over the zoom.
             Backdrop(palette: palette ?? ArtworkPalette.cached(player.current?.artwork) ?? .neutral,
                      dimmed: model.nowPlayingMode == .lyrics)
+            // An album with a tall animated cover: it fills the top of the screen, as in Apple Music.
+            if model.nowPlayingMode == .artwork, let tall = tallMotion {
+                TallMotionArtwork(file: tall, isPlaying: player.isPlaying)
+                    .transition(.opacity)
+            }
             if let track = player.current {
                 VStack(spacing: 0) {
                     grabber
                     switch model.nowPlayingMode {
                     case .artwork:
-                        BigArtwork(track: track, isPlaying: player.isPlaying, namespace: art)
-                            .frame(maxHeight: .infinity)
+                        if tallMotion != nil {
+                            Spacer(minLength: 0)
+                        } else {
+                            BigArtwork(track: track, isPlaying: player.isPlaying, namespace: art)
+                                .frame(maxHeight: .infinity)
+                        }
                         TitleRow(track: track, large: true)
                             .padding(.bottom, 18)
                     case .lyrics:
@@ -44,6 +53,7 @@ struct NowPlayingView: View {
                     .onAppear { dismiss() }
             }
         }
+        .animation(.easeInOut(duration: 0.5), value: tallMotion)
         .preferredColorScheme(.dark)
         .foregroundStyle(.white)
         .tint(.white)
@@ -64,6 +74,12 @@ struct NowPlayingView: View {
             _ = await (liked, lyrics, header)
         }
         .accessibilityAction(.escape) { dismiss() }
+    }
+
+    /// The current song's tall animated cover, when its album has one and it is downloaded.
+    private var tallMotion: URL? {
+        guard let id = model.player.current?.id, model.motion.clipsTrackID == id else { return nil }
+        return model.motion.clips?.tall
     }
 
     /// The grabber (a tap closes, as does a swipe down) and where the music plays from, on up to two centered
@@ -132,11 +148,23 @@ private struct BigArtwork: View {
     let track: Track
     let isPlaying: Bool
     let namespace: Namespace.ID
+    @Environment(AppModel.self) private var model
+
+    private var squareMotion: URL? {
+        model.motion.clipsTrackID == track.id ? model.motion.clips?.square : nil
+    }
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             ArtworkView(artwork: track.artwork, points: side)
+                .overlay {
+                    // The album's square animated cover over the still one, which shows until its first frame.
+                    if let square = squareMotion {
+                        LoopingVideo(file: square, isPlaying: isPlaying).transition(.opacity)
+                    }
+                }
+                .animation(.easeInOut(duration: 0.5), value: squareMotion)
                 .frame(width: side, height: side)
                 .clipShape(.rect(cornerRadius: 12))
                 .matchedGeometryEffect(id: "art", in: namespace)
@@ -492,4 +520,96 @@ struct RoutePicker: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
+}
+
+// MARK: Animated artwork
+
+/// The tall (3:4) animated cover across the top of the screen, fading into the backdrop under it.
+private struct TallMotionArtwork: View {
+    let file: URL
+    let isPlaying: Bool
+
+    var body: some View {
+        GeometryReader { geo in
+            let width = geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
+            LoopingVideo(file: file, isPlaying: isPlaying)
+                .frame(width: width, height: width * 4 / 3)
+                .mask {
+                    LinearGradient(stops: [.init(color: .black, location: 0.62), .init(color: .clear, location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+                .overlay(alignment: .top) {
+                    // Keeps the grabber and the source line readable over a light cover.
+                    LinearGradient(colors: [.black.opacity(0.35), .clear], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 140)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// A muted video that loops, playing only while `isPlaying` and on screen.
+struct LoopingVideo: UIViewRepresentable {
+    let file: URL
+    let isPlaying: Bool
+
+    func makeUIView(context: Context) -> LoopingVideoView { LoopingVideoView() }
+
+    func updateUIView(_ view: LoopingVideoView, context: Context) {
+        view.show(file)
+        view.isPlaying = isPlaying
+    }
+
+    static func dismantleUIView(_ view: LoopingVideoView, coordinator: ()) { view.stop() }
+}
+
+final class LoopingVideoView: UIView {
+    override class var layerClass: AnyClass { AVPlayerLayer.self }
+    private var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+    private let player = AVQueuePlayer()
+    private var looper: AVPlayerLooper?
+    private var file: URL?
+    var isPlaying = false { didSet { if isPlaying != oldValue { update() } } }
+
+    init() {
+        super.init(frame: .zero)
+        // Silent, and never the app's audio: the music keeps the audio session.
+        player.isMuted = true
+        player.preventsDisplaySleepDuringVideoPlayback = false
+        player.allowsExternalPlayback = false
+        playerLayer.player = player
+        playerLayer.videoGravity = .resizeAspectFill
+        isUserInteractionEnabled = false
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+    func show(_ url: URL) {
+        guard url != file else { return }
+        file = url
+        looper?.disableLooping()
+        player.removeAllItems()
+        looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
+        update()
+    }
+
+    func stop() {
+        player.pause()
+        looper?.disableLooping()
+        looper = nil
+        player.removeAllItems()
+        file = nil
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        update()
+    }
+
+    private func update() {
+        if isPlaying, window != nil { player.play() } else { player.pause() }
+    }
 }

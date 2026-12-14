@@ -6,11 +6,11 @@ UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML,
 SF="${SF:-tw}"
 tmp=$(mktemp -d)
 echo "== 1. web player token"
-curl -s -A "$UA" https://music.apple.com/us/browse -o "$tmp/browse.html"
+curl -sL -A "$UA" https://music.apple.com/us/new -o "$tmp/browse.html"
 js=$(grep -oE '/assets/index[^"]*\.js' "$tmp/browse.html" | head -1)
 echo "bundle: $js"
 curl -s -A "$UA" "https://music.apple.com$js" -o "$tmp/index.js"
-TOKEN=$(grep -oE 'eyJh[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' "$tmp/index.js" | head -1)
+TOKEN=$(grep -oE 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' "$tmp/index.js" | head -1)
 echo "token found: ${TOKEN:+yes (${#TOKEN} chars)}"
 python3 - "$TOKEN" <<'PY'
 import sys,json,base64

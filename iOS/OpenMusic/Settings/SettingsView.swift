@@ -34,6 +34,7 @@ struct SettingsView: View {
                     }
                 }
                 PlaybackSection()
+                MotionArtworkSection()
                 Section {
                     LabeledContent("Version") {
                         Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
@@ -202,5 +203,26 @@ private struct PlaybackSection: View {
         case .endOfTrack: "End of Song"
         case .at(let date): String.localized("Until %@", date.formatted(date: .omitted, time: .shortened))
         }
+    }
+}
+
+/// Apple Music's animated covers in Now Playing and on the lock screen.
+private struct MotionArtworkSection: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage(MotionArtworkModel.enabledKey) private var enabled = true
+    @AppStorage(MotionArtworkModel.wifiOnlyKey) private var wifiOnly = true
+
+    var body: some View {
+        Section {
+            Toggle("Animated Artwork", isOn: $enabled)
+            if enabled {
+                Toggle("Download on Wi-Fi Only", isOn: $wifiOnly)
+            }
+        } footer: {
+            Text("Shows Apple Music's animated album covers in Now Playing and on the Lock Screen, when an album has one. Off in Low Power Mode and with Reduce Motion.")
+                .foregroundStyle(.secondaryText)
+        }
+        .onChange(of: enabled) { model.refreshMotionArtwork() }
+        .onChange(of: wifiOnly) { model.refreshMotionArtwork() }
     }
 }
