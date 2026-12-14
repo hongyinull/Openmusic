@@ -435,7 +435,8 @@ public struct SearchResults: Hashable, Sendable {
 }
 
 public enum SearchScope: String, CaseIterable, Hashable, Sendable {
-    case all, songs, albums, artists, playlists
+    /// `videos`: music videos and other videos YouTube Music plays (its Videos filter). Spotify has none.
+    case all, songs, videos, albums, artists, playlists
 }
 
 public enum LibraryKind: String, CaseIterable, Hashable, Sendable {

@@ -172,11 +172,12 @@ public struct SpotifyService: Sendable {
     @concurrent
     public func search(_ query: String, scope: SearchScope) async throws -> SearchResults {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return SearchResults() }
+        // Spotify has no music videos to search.
+        guard !q.isEmpty, scope != .videos else { return SearchResults() }
         let me = await userID()
         let type: String = switch scope {
         case .all: "track,album,artist,playlist"
-        case .songs: "track"
+        case .songs, .videos: "track"
         case .albums: "album"
         case .artists: "artist"
         case .playlists: "playlist"

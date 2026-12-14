@@ -136,6 +136,7 @@ extension SearchScope {
         switch self {
         case .all: "All"
         case .songs: "Songs"
+        case .videos: "Videos"
         case .albums: "Albums"
         case .artists: "Artists"
         case .playlists: "Playlists"
@@ -216,20 +217,14 @@ private struct TopResults: View {
                         TopResultCard(item: top, tracks: results.tracks).padding(.horizontal, Metrics.gutter)
                     }
                 }
-                if !results.tracks.isEmpty {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            SectionHeader(title: "Songs")
-                            if results.tracks.count > 4 {
-                                Button("See All") { model.searchScope = .songs }.padding(.trailing, Metrics.gutter)
-                            }
-                        }
-                        ForEach(Array(results.tracks.prefix(4).enumerated()), id: \.element.id) { i, track in
-                            TrackRow(track: track) { play(i) }
-                                .padding(.vertical, 4)
-                                .padding(.horizontal, Metrics.gutter)
-                        }
-                    }
+                // YouTube Music lists music videos with the songs; they get a section of their own.
+                let songs = results.tracks.filter { !$0.isMusicVideo }
+                let videos = results.tracks.filter(\.isMusicVideo)
+                if !songs.isEmpty {
+                    trackSection("Songs", tracks: songs, scope: .songs)
+                }
+                if !videos.isEmpty {
+                    trackSection("Videos", tracks: videos, scope: .videos)
                 }
                 if !results.artists.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
@@ -255,8 +250,23 @@ private struct TopResults: View {
         .scrollDismissesKeyboard(.immediately)
     }
 
-    private func play(_ index: Int) {
-        let track = results.tracks[index]
+    private func trackSection(_ title: String, tracks: [Track], scope: SearchScope) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                SectionHeader(title: title)
+                if tracks.count > 4 {
+                    Button("See All") { model.searchScope = scope }.padding(.trailing, Metrics.gutter)
+                }
+            }
+            ForEach(tracks.prefix(4)) { track in
+                TrackRow(track: track) { play(track) }
+                    .padding(.vertical, 4)
+                    .padding(.horizontal, Metrics.gutter)
+            }
+        }
+    }
+
+    private func play(_ track: Track) {
         // A song from search starts its radio, the way YouTube Music does, so playback keeps going.
         model.play([track], from: PlaybackContext(kind: .search, title: model.submittedQuery))
     }
@@ -315,7 +325,7 @@ private struct ScopedResults: View {
     var body: some View {
         ScrollView {
             switch scope {
-            case .songs, .all:
+            case .songs, .videos, .all:
                 LazyVStack(spacing: 0) {
                     ForEach(Array(results.tracks.enumerated()), id: \.element.id) { i, track in
                         TrackRow(track: track) {
@@ -342,4 +352,9 @@ private struct ScopedResults: View {
             .padding(.horizontal, Metrics.gutter)
             .padding(.vertical, 12)
     }
+}
+
+private extension Track {
+    /// A music video (official or uploaded) rather than a song: YouTube Music's `musicVideoType`.
+    var isMusicVideo: Bool { ["MUSIC_VIDEO_TYPE_OMV", "MUSIC_VIDEO_TYPE_UGC"].contains(extra["musicVideoType"] ?? "") }
 }
