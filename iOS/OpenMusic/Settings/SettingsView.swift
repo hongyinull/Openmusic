@@ -100,7 +100,9 @@ private struct AccountRow: View {
         }
     }
 
-    private var status: String {
+    private var status: String { englishStatus.localized }
+
+    private var englishStatus: String {
         switch model.provider(id)?.authStatus ?? .signedOut {
         case .signedIn(let info): info.name
         case .signingIn: "Signing in…"
@@ -183,7 +185,7 @@ private struct PlaybackSection: View {
                     Button("Turn Off", role: .destructive) { player.cancelSleepTimer() }
                 }
             } label: {
-                LabeledContent("Sleep Timer", value: sleepLabel)
+                LabeledContent("Sleep Timer", value: sleepLabel.localized)
                     .foregroundStyle(.primary)
             }
         } header: {
@@ -198,7 +200,7 @@ private struct PlaybackSection: View {
         switch model.player.sleepTimer {
         case .off: "Off"
         case .endOfTrack: "End of Song"
-        case .at(let date): "Until \(date.formatted(date: .omitted, time: .shortened))"
+        case .at(let date): String.localized("Until %@", date.formatted(date: .omitted, time: .shortened))
         }
     }
 }

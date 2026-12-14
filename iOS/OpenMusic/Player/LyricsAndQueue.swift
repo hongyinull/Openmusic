@@ -41,8 +41,8 @@ struct LyricsPane: View {
     private func message(title: String, detail: String) -> some View {
         VStack(spacing: 8) {
             Image(systemName: "quote.bubble").font(.largeTitle)
-            Text(title).font(.title3.bold())
-            Text(detail).font(.subheadline).multilineTextAlignment(.center)
+            Text(title.localized).font(.title3.bold())
+            Text(detail.localized).font(.subheadline).multilineTextAlignment(.center)
         }
         .foregroundStyle(.white.opacity(0.7))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -266,7 +266,7 @@ struct QueuePane: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Playing Next").font(.headline).foregroundStyle(.white)
                     if let label = player.sourceLabel {
-                        Text(label.replacingOccurrences(of: "Playing from", with: "From"))
+                        Text(label.hasPrefix("Playing from ") ? String.localized("From %@", String(label.dropFirst("Playing from ".count))) : label.localized)
                             .font(.subheadline).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
                     }
                 }
@@ -418,7 +418,9 @@ private struct QueueToggles: View {
         }
     }
 
-    private var repeatLabel: String {
+    private var repeatLabel: String { englishRepeatLabel.localized }
+
+    private var englishRepeatLabel: String {
         switch model.player.repeatMode {
         case .off: "Repeat"
         case .all: "Repeat All"
@@ -436,7 +438,7 @@ private struct QueueToggles: View {
                 .contentShape(.capsule)
         }
         .buttonStyle(PressScale())
-        .accessibilityLabel(title)
+        .accessibilityLabel(title.localized)
         .accessibilityValue(isOn ? "On" : "Off")
         .sensoryFeedback(.selection, trigger: isOn)
     }
@@ -504,5 +506,5 @@ extension RepeatMode {
 
 /// "Lyrics from LRCLIB", or the provider's own credit line as given ("Source: LyricFind").
 func lyricsCredit(_ source: String) -> String {
-    source.lowercased().hasPrefix("source") ? source : "Lyrics from \(source)"
+    source.lowercased().hasPrefix("source") ? source : String.localized("Lyrics from %@", source)
 }

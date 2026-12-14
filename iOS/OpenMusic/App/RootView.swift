@@ -87,7 +87,7 @@ private struct ToastView: View {
     var body: some View {
         ZStack {
             if let toast = model.toast {
-                Label(toast.text, systemImage: toast.symbol)
+                Label(toast.text.localized, systemImage: toast.symbol)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
                     .padding(.horizontal, 16)

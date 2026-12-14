@@ -81,7 +81,9 @@ private struct SuggestedItemRow: View {
 
     private var isArtist: Bool { if case .artist = item { true } else { false } }
 
-    private var kind: String {
+    private var kind: String { englishKind.localized }
+
+    private var englishKind: String {
         switch item {
         case .track: "Song"
         case .album: "Album"
@@ -132,7 +134,9 @@ private struct SearchContent: View {
 }
 
 extension SearchScope {
-    var title: String {
+    var title: String { englishTitle.localized }
+
+    private var englishTitle: String {
         switch self {
         case .all: "All"
         case .songs: "Songs"
@@ -297,7 +301,9 @@ private struct TopResultCard: View {
 
     private var isArtist: Bool { if case .artist = item { true } else { false } }
 
-    private var kind: String {
+    private var kind: String { englishKind.localized }
+
+    private var englishKind: String {
         switch item {
         case .track: "Song"
         case .album: "Album"
