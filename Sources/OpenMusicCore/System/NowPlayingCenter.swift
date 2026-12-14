@@ -32,6 +32,9 @@ public final class NowPlayingCenter {
     /// Runs before a transport command (play, pause, next, previous, a seek) from the media keys, Control Center or a
     /// headset: the app's chance to treat it as the listener's newest playback choice.
     public var willRunTransportCommand: (@MainActor () -> Void)?
+    /// Extra `nowPlayingInfo` entries for a track, merged into every update (the iPhone's animated artwork). Call
+    /// `refresh()` when what it returns for the current track changes.
+    public var additionalInfo: (@MainActor (Track) -> [String: Any])?
     /// Whether the current track is liked; drives the like command's active state.
     public var isCurrentTrackLiked = false { didSet { commandCenter.likeCommand.isActive = isCurrentTrackLiked } }
 
@@ -93,9 +96,16 @@ public final class NowPlayingCenter {
                 info[MPMediaItemPropertyArtwork] = existing
             }
         }
+        if let extra = additionalInfo?(track) { info.merge(extra) { _, new in new } }
         infoCenter.nowPlayingInfo = info
         setPlaybackState(Self.playbackState(for: player.state))
         updateTransportAvailability()
+    }
+
+    /// Publishes the current track again, keeping its artwork: after `additionalInfo` changed.
+    public func refresh() {
+        guard handlerID != nil else { return }
+        publish(includeArtwork: false)
     }
 
     /// The `nowPlayingInfo` dictionary for a track, without artwork.

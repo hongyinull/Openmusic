@@ -41,6 +41,8 @@ final class AppModel {
     let playback: PlaybackSystem
     let options: LaunchOptions
     let extensions = AppExtensions()
+    /// Apple Music's animated cover of the song playing, for Now Playing and the lock screen.
+    let motion = MotionArtworkModel()
     /// OpenMusic Sync (the account, handoff, sign-ins, settings). Nil in sample-data runs.
     private(set) var sync: SyncHub?
     /// The first-run flow (`FirstRunView`, full screen): Welcome, Your music, Sync, Approve this device. Set at the
@@ -133,6 +135,10 @@ final class AppModel {
         if options.mock { await playback.persistence.store.clear() }
         for provider in providers { await provider.restoreSession() }
         await playback.start()
+        MotionArtworkModel.registerDefaults()
+        if !options.mock {
+            playback.nowPlaying.additionalInfo = { [weak self] track in self?.motion.nowPlayingInfo(for: track) ?? [:] }
+        }
         // The lock screen and Control Center heart follow every track change, not only Now Playing.
         _ = player.addChangeHandler { [weak self] change in
             if change == .track { self?.currentTrackChanged() }
@@ -451,9 +457,15 @@ final class AppModel {
     /// A new current track: update the heart now from what's known, then ask the service once.
     private func currentTrackChanged() {
         syncLikeCommand()
+        if !options.mock { refreshMotionArtwork() }
         likeLookup?.cancel()
         guard let track = player.current else { return }
         likeLookup = Task { [weak self] in await self?.checkLiked(track) }
+    }
+
+    /// Looks up the current song's animated cover again (a track change, or the setting switched).
+    func refreshMotionArtwork() {
+        motion.trackChanged(player.current) { [weak self] in self?.playback.nowPlaying.refresh() }
     }
 
     /// Asks the provider once whether the current track is liked (for the Now Playing heart).
