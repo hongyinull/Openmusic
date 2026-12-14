@@ -38,7 +38,7 @@ targets:
     info:
       path: OpenMusic/Info.plist
       properties:
-        CFBundleDisplayName: OpenMusic
+        CFBundleDisplayName: YouTube Music
         CFBundleDevelopmentRegion: en
         # Localizable.xcstrings and zh-Hant.lproj/InfoPlist.strings.
         CFBundleLocalizations: [en, zh-Hant]
