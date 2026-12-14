@@ -110,9 +110,9 @@ private struct MiniPlayerBanner: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // A firmer edge under the tab bar and mini player, so artwork and text scrolling beneath them don't read
-            // through their labels.
-            .scrollEdgeEffectStyle(.hard, for: .bottom)
+            // The soft, progressive blur under the navigation bar and over the tab bar and mini player, as iOS 26
+            // drew it by default. Set explicitly: linked against the iOS 27 SDK, `.automatic` resolves to a hard edge.
+            .scrollEdgeEffectStyle(.soft, for: .all)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let banner = model.extensions.miniPlayerBanner {
                     banner
