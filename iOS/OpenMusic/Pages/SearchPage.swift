@@ -179,7 +179,7 @@ private struct RecentSearches: View {
             }
             if !categories.isEmpty {
                 Section {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
                         ForEach(categories.prefix(8)) { CategoryTile(category: $0) }
                     }
                     .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 16, trailing: Metrics.gutter))

@@ -28,6 +28,8 @@ extension ShapeStyle where Self == Color {
 enum Metrics {
     static let gutter: CGFloat = 20
     static let card: CGFloat = 160
+    /// The widest a full-page card gets, so an iPad window shows several side by side.
+    static let wideCard: CGFloat = 400
     static let artistCircle: CGFloat = 120
     static let artworkRadius: CGFloat = 8
 }

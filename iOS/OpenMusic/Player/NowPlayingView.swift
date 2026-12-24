@@ -9,6 +9,7 @@ struct NowPlayingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var art
     /// The colors sampled for the song on show. Nil until the first sample of this presentation.
     @State private var palette: ArtworkPalette?
@@ -48,6 +49,7 @@ struct NowPlayingView: View {
                 }
                 .padding(.horizontal, 28)
                 .padding(.bottom, 8)
+                .frame(maxWidth: 640)
             } else {
                 ContentUnavailableView("Not Playing", systemImage: "music.note")
                     .onAppear { dismiss() }
@@ -78,7 +80,8 @@ struct NowPlayingView: View {
 
     /// The current song's tall animated cover, when its album has one and it is downloaded.
     private var tallMotion: URL? {
-        guard let id = model.player.current?.id, model.motion.clipsTrackID == id else { return nil }
+        // A wide iPad window would crop the tall cover to a strip: the square one shows there.
+        guard sizeClass != .regular, let id = model.player.current?.id, model.motion.clipsTrackID == id else { return nil }
         return model.motion.clips?.tall
     }
 

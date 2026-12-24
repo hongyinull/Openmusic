@@ -68,7 +68,7 @@ private struct TrackColumns: View {
                             if r < column.count - 1 { Divider().padding(.leading, 60) }
                         }
                     }
-                    .containerRelativeFrame(.horizontal) { width, _ in width - Metrics.gutter * 2 - 24 }
+                    .containerRelativeFrame(.horizontal) { width, _ in min(width - Metrics.gutter * 2 - 24, Metrics.wideCard) }
                 }
             }
             .scrollTargetLayout()
@@ -103,7 +103,7 @@ private struct HeroRow: View {
     private func card(_ item: MediaItem) -> some View {
         ArtworkView(artwork: item.artwork, points: 340)
             .frame(height: 220)
-            .containerRelativeFrame(.horizontal) { width, _ in width - Metrics.gutter * 2 - 24 }
+            .containerRelativeFrame(.horizontal) { width, _ in min(width - Metrics.gutter * 2 - 24, Metrics.wideCard) }
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title).font(.title3.bold()).lineLimit(2)

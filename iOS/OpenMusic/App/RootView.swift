@@ -126,6 +126,7 @@ private struct MiniPlayerBanner: ViewModifier {
                         MiniPlayer(namespace: namespace)
                             .frame(height: 50)
                             .background(.regularMaterial, in: .rect(cornerRadius: 14))
+                            .frame(maxWidth: 640)
                             .padding(.horizontal, 8)
                             .padding(.bottom, 6)
                     }
