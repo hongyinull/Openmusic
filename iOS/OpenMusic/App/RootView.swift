@@ -38,22 +38,19 @@ struct RootView: View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
             Tab("Home", systemImage: "house.fill", value: AppTab.home) {
-                HomeTab().miniPlayerBanner()
+                HomeTab().miniPlayerBanner(tab: .home, namespace: transition)
             }
             Tab("New", systemImage: "square.grid.2x2.fill", value: AppTab.new) {
-                NewTab().miniPlayerBanner()
+                NewTab().miniPlayerBanner(tab: .new, namespace: transition)
             }
             Tab("Library", systemImage: "square.stack.fill", value: AppTab.library) {
-                LibraryTab().miniPlayerBanner()
+                LibraryTab().miniPlayerBanner(tab: .library, namespace: transition)
             }
             Tab(value: AppTab.search, role: .search) {
-                SearchTab().miniPlayerBanner()
+                SearchTab().miniPlayerBanner(tab: .search, namespace: transition)
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
-        .tabViewBottomAccessory {
-            MiniPlayer(namespace: transition)
-        }
+        .miniPlayerAccessory(namespace: transition)
         .fullScreenCover(isPresented: $model.isNowPlayingPresented) {
             NowPlayingView()
                 .navigationTransition(.zoom(sourceID: "nowplaying", in: transition))
@@ -92,7 +89,7 @@ private struct ToastView: View {
                     .lineLimit(2)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 10)
-                    .glassEffect(.regular, in: .capsule)
+                    .adaptiveGlass(in: .capsule)
                     .padding(.horizontal, 24)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .id(toast.id)
@@ -106,19 +103,32 @@ private struct ToastView: View {
 }
 
 private struct MiniPlayerBanner: ViewModifier {
+    let tab: AppTab
+    let namespace: Namespace.ID
     @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {
         content
             // The soft, progressive blur under the navigation bar and over the tab bar and mini player, as iOS 26
             // drew it by default. Set explicitly: linked against the iOS 27 SDK, `.automatic` resolves to a hard edge.
-            .scrollEdgeEffectStyle(.soft, for: .all)
+            .softScrollEdges()
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let banner = model.extensions.miniPlayerBanner {
-                    banner
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                VStack(spacing: 0) {
+                    if let banner = model.extensions.miniPlayerBanner {
+                        banner
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 8)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                    // Before iOS 26 the tab bar has no accessory. Only the visible tab draws the mini player, so
+                    // Now Playing's zoom has one source.
+                    if #unavailable(iOS 26), model.tab == tab {
+                        MiniPlayer(namespace: namespace)
+                            .frame(height: 50)
+                            .background(.regularMaterial, in: .rect(cornerRadius: 14))
+                            .padding(.horizontal, 8)
+                            .padding(.bottom, 6)
+                    }
                 }
             }
     }
@@ -126,5 +136,7 @@ private struct MiniPlayerBanner: ViewModifier {
 
 extension View {
     /// The slot above the mini player that extensions fill (`AppExtensions.miniPlayerBanner`).
-    func miniPlayerBanner() -> some View { modifier(MiniPlayerBanner()) }
+    func miniPlayerBanner(tab: AppTab, namespace: Namespace.ID) -> some View {
+        modifier(MiniPlayerBanner(tab: tab, namespace: namespace))
+    }
 }

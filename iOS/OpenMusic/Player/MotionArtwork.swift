@@ -480,7 +480,7 @@ final class MotionArtworkModel {
 
     /// The lock screen's animated artwork for the current clips (iOS 26), keyed as `nowPlayingInfo` takes it.
     func nowPlayingInfo(for track: Track) -> [String: Any] {
-        guard clipsTrackID == track.id, let clips else { return [:] }
+        guard #available(iOS 26, *), clipsTrackID == track.id, let clips else { return [:] }
         var info: [String: Any] = [:]
         let supported = MPNowPlayingInfoCenter.supportedAnimatedArtworkKeys
         if let file = clips.square, let preview = clips.squarePreview, supported.contains(MPNowPlayingInfoProperty1x1AnimatedArtwork) {
@@ -492,6 +492,7 @@ final class MotionArtworkModel {
         return info
     }
 
+    @available(iOS 26, *)
     private static func animated(id: String, file: URL, preview: UIImage) -> MPMediaItemAnimatedArtwork {
         MPMediaItemAnimatedArtwork(
             artworkID: id,

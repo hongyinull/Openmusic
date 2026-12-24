@@ -39,7 +39,7 @@ struct ContinueBanner: View {
                     .font(.body.weight(.semibold))
                     .frame(width: 30, height: 30)
                 }
-                .buttonStyle(.glassProminent)
+                .glassButton(prominent: true)
                 .buttonBorderShape(.circle)
                 .disabled(pulling)
                 .accessibilityLabel("Play Here")
@@ -58,7 +58,7 @@ struct ContinueBanner: View {
             .padding(.vertical, 8)
             // A steadier backing than glass alone: shelves scrolling under the banner don't read through its text.
             .background(Color(.systemBackground).opacity(0.72), in: .rect(cornerRadius: 20))
-            .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
+            .adaptiveGlass(interactive: true, in: .rect(cornerRadius: 20))
             .contentShape(.rect(cornerRadius: 20))
             .onTapGesture { if !pulling { hub.playHere(from: device.id) } }
             .sensoryFeedback(.impact(weight: .light), trigger: pulling) { _, new in new }
@@ -399,7 +399,7 @@ private struct RemoteControls: View {
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .trailing) { if busy { ProgressView().controlSize(.small) } }
             }
-            .buttonStyle(.glassProminent)
+            .glassButton(prominent: true)
             .controlSize(.large)
             .disabled(busy)
         }

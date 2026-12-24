@@ -10,7 +10,7 @@ let mainActorByDefault: [SwiftSetting] = [
 
 let package = Package(
     name: "OpenMusic",
-    platforms: [.macOS(.v15), .iOS("26.0")],
+    platforms: [.macOS(.v15), .iOS("18.0")],
     products: [
         .executable(name: "OpenMusic", targets: ["OpenMusic"]),
         .executable(name: "openmusic-probe", targets: ["OpenMusicProbe"]),

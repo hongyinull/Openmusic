@@ -198,7 +198,7 @@ Rules the functions enforce:
 
 ## Swift API
 
-`import OpenMusicSync`. It has no dependencies beyond Apple frameworks and builds for macOS 15 and iOS 26. All UI-facing types are `@MainActor` and `@Observable`.
+`import OpenMusicSync`. It has no dependencies beyond Apple frameworks and builds for macOS 15 and iOS 18. All UI-facing types are `@MainActor` and `@Observable`.
 
 ### `SyncService`
 

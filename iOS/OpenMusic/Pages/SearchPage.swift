@@ -119,7 +119,7 @@ private struct SearchContent: View {
             }
             .id(model.searchScope)
             // The scopes stay under the field with the results; while the field is active the system shows its own.
-            .safeAreaBar(edge: .top) {
+            .adaptiveSafeAreaBar(edge: .top) {
                 if !isSearching {
                     Picker("Search In", selection: $model.searchScope) {
                         ForEach(SearchScope.allCases, id: \.self) { Text($0.title).tag($0) }

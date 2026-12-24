@@ -264,12 +264,12 @@ private struct KeyRequestSheet: View {
                     Button { answer(allow: true) } label: {
                         Text("Allow").font(.headline).frame(maxWidth: .infinity, minHeight: 30)
                     }
-                    .buttonStyle(.glassProminent)
+                    .glassButton(prominent: true)
                     .controlSize(.large)
                     Button { answer(allow: false) } label: {
                         Text("Don't Allow").font(.headline).frame(maxWidth: .infinity, minHeight: 30)
                     }
-                    .buttonStyle(.glass)
+                    .glassButton()
                     .controlSize(.large)
                 }
                 .padding(.top, 4)

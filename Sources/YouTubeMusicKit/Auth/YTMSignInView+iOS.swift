@@ -42,7 +42,7 @@ struct YTMSignInView: View {
                                     Text("Signing you in…").font(.callout).foregroundStyle(.secondary)
                                 }
                                 .padding(24)
-                                .glassEffect(in: .rect(cornerRadius: 20))
+                                .background(.regularMaterial, in: .rect(cornerRadius: 20))
                             }
                         }
                 }

@@ -4,7 +4,7 @@ name: OpenMusic
 options:
   bundleIdPrefix: dev.openmusic
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "18.0"
   createIntermediateGroups: true
   developmentLanguage: en
 packages:

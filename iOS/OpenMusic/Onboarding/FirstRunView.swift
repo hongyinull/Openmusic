@@ -69,7 +69,7 @@ private struct FirstRunPage<Content: View, Actions: View>: View {
                         .font(.system(size: 34, weight: .medium))
                         .foregroundStyle(.tint)
                         .frame(width: 76, height: 76)
-                        .glassEffect(.regular.tint(.accentColor.opacity(0.14)), in: .circle)
+                        .adaptiveGlass(tint: .accentColor.opacity(0.14), in: .circle)
                         .padding(.bottom, 20)
                         .accessibilityHidden(true)
                 }
@@ -104,7 +104,7 @@ private struct FirstRunPage<Content: View, Actions: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaBar(edge: .bottom) {
+        .adaptiveSafeAreaBar(edge: .bottom) {
             if !large {
                 ActionBar {
                     actions
@@ -167,7 +167,7 @@ private struct PrimaryButton: View {
             .font(.headline)
             .frame(maxWidth: .infinity, minHeight: 30)
         }
-        .buttonStyle(.glassProminent)
+        .glassButton(prominent: true)
         .controlSize(.large)
         .modifier(LargeTextShape())
         .accessibilityLabel(title)
@@ -252,7 +252,7 @@ private struct WelcomeStep: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaBar(edge: .bottom) {
+        .adaptiveSafeAreaBar(edge: .bottom) {
             if !typeSize.isAccessibilitySize {
                 PrimaryButton(title: "Get Started") { flow.getStarted() }
                     .frame(maxWidth: 520)
@@ -334,13 +334,13 @@ private struct YouTubeCard: View {
                         Button { flow.signIn(.youtubeMusic) } label: {
                             Text("Sign in with Google").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.glass)
+                        .glassButton()
                         .controlSize(.large)
                         if !flow.youTubeWithoutAccount {
                             Button { flow.useYouTubeWithoutAccount() } label: {
                                 Text("Use without an account").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
                             }
-                            .buttonStyle(.glass)
+                            .glassButton()
                             .controlSize(.large)
                         }
                     }
@@ -370,7 +370,7 @@ private struct SpotifyCard: View {
                     Button { flow.signIn(.spotify) } label: {
                         Text("Connect").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glass)
+                    .glassButton()
                     .controlSize(.large)
                     .accessibilityLabel("Connect Spotify")
                 }
@@ -500,7 +500,7 @@ private struct SyncStep: View {
                     .font(.subheadline.weight(.semibold))
                     .frame(minHeight: 30)
                 }
-                .buttonStyle(.glass)
+                .glassButton()
                 .controlSize(.large)
                 .disabled(!flow.canSendCode)
                 .accessibilityLabel("Send Code")
@@ -641,14 +641,14 @@ private struct SocialStyle: ViewModifier {
     func body(content: Content) -> some View {
         if apple {
             content
-                .buttonStyle(.glassProminent)
+                .glassButton(prominent: true)
                 .tint(scheme == .dark ? .white : .black)
                 .foregroundStyle(scheme == .dark ? .black : .white)
                 .controlSize(.large)
                 .modifier(LargeTextShape())
         } else {
             content
-                .buttonStyle(.glass)
+                .glassButton()
                 .controlSize(.large)
                 .modifier(LargeTextShape())
         }
@@ -822,7 +822,7 @@ private struct ApproveStep: View {
             Button { flow.codesDontMatch() } label: {
                 Text("Codes Don't Match").font(.headline).frame(maxWidth: .infinity, minHeight: 30)
             }
-            .buttonStyle(.glass)
+            .glassButton()
             .controlSize(.large)
         case .denied, .failed, .outdated:
             PrimaryButton(title: "Ask Again", busy: flow.askingAgain) { flow.askAgain() }
@@ -886,7 +886,7 @@ struct ApprovalBanner: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Approve") { open() }
                     .font(.subheadline.weight(.semibold))
-                    .buttonStyle(.glass)
+                    .glassButton()
                 Button { hub.closeApprovalBanner() } label: {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.bold))
@@ -901,7 +901,7 @@ struct ApprovalBanner: View {
             .padding(.trailing, 10)
             .padding(.vertical, 8)
             .background(Color(.systemBackground).opacity(0.72), in: .rect(cornerRadius: 20))
-            .glassEffect(.regular, in: .rect(cornerRadius: 20))
+            .adaptiveGlass(in: .rect(cornerRadius: 20))
             .accessibilityElement(children: .contain)
         }
     }
