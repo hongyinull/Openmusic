@@ -80,7 +80,7 @@ struct SignedOutForm: View {
                         .font(.system(size: 40, weight: .medium))
                         .foregroundStyle(.tint)
                         .frame(width: 88, height: 88)
-                        .glassEffect(.regular.tint(.accentColor.opacity(0.15)), in: .circle)
+                        .adaptiveGlass(tint: .accentColor.opacity(0.15), in: .circle)
                         .accessibilityHidden(true)
                     Text("Listen Across Your Devices")
                         .font(.title3.bold())
@@ -92,7 +92,7 @@ struct SignedOutForm: View {
                     Button { hub.isSignInPresented = true } label: {
                         Text("Sign In").font(.body.weight(.semibold)).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent)
+                    .glassButton(prominent: true)
                     .controlSize(.large)
                     .disabled(hub.account.serverProblem != nil)
                     if let problem = hub.account.serverProblem {

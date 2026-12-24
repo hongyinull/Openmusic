@@ -60,7 +60,7 @@ private struct SignedOutLibrary: View {
                     Text("Sign in to YouTube Music to see your liked songs, playlists, albums and artists here.")
                 } actions: {
                     Button("Sign In to YouTube Music") { model.signInProvider = .youtubeMusic }
-                        .buttonStyle(.glassProminent)
+                        .glassButton(prominent: true)
                         .controlSize(.large)
                 }
                 .padding(.top, 40)
@@ -187,7 +187,7 @@ struct LibraryListPage: View {
                 ContentUnavailableView {
                     Label("Couldn't Load", systemImage: "wifi.exclamationmark")
                 } description: { Text(message) } actions: {
-                    Button("Try Again") { Task { await reload() } }.buttonStyle(.glass)
+                    Button("Try Again") { Task { await reload() } }.glassButton()
                 }
             case .loaded:
                 if items.isEmpty {

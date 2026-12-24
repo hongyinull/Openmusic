@@ -1,6 +1,6 @@
 # OpenMusic for iPhone
 
-OpenMusic's iPhone app: SwiftUI, iOS 26 and later. It links `OpenMusicCore`, `YouTubeMusicKit`, `SpotifyKit` and `OpenMusicSync` from the local package. `project.yml` is the XcodeGen spec. The generated `OpenMusic.xcodeproj` is gitignored.
+OpenMusic's iPhone app: SwiftUI, iOS 18 and later (Liquid Glass on iOS 26). It links `OpenMusicCore`, `YouTubeMusicKit`, `SpotifyKit` and `OpenMusicSync` from the local package. `project.yml` is the XcodeGen spec. The generated `OpenMusic.xcodeproj` is gitignored.
 
 ## Install on your iPhone
 

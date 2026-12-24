@@ -119,7 +119,7 @@ private struct SearchContent: View {
             }
             .id(model.searchScope)
             // The scopes stay under the field with the results; while the field is active the system shows its own.
-            .safeAreaBar(edge: .top) {
+            .adaptiveSafeAreaBar(edge: .top) {
                 if !isSearching {
                     Picker("Search In", selection: $model.searchScope) {
                         ForEach(SearchScope.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -179,7 +179,7 @@ private struct RecentSearches: View {
             }
             if !categories.isEmpty {
                 Section {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
                         ForEach(categories.prefix(8)) { CategoryTile(category: $0) }
                     }
                     .listRowInsets(EdgeInsets(top: 4, leading: Metrics.gutter, bottom: 16, trailing: Metrics.gutter))

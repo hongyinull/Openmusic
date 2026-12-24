@@ -6,7 +6,7 @@ Thanks for helping. This page gets you from a fresh clone to a build and a passi
 
 | Path | What it holds |
 | --- | --- |
-| `Package.swift` | The Swift package: the Mac app, the shared libraries the iPhone app links, and their tests. macOS 15+, iOS 26+. |
+| `Package.swift` | The Swift package: the Mac app, the shared libraries the iPhone app links, and their tests. macOS 15+, iOS 18+. |
 | `Sources/OpenMusic/` | The Mac app (SwiftUI, AppKit where SwiftUI falls short). |
 | `Sources/OpenMusicCore/` | Shared models, the `MusicProvider` and `PlaybackEngine` contracts, the player (queue, shuffle, repeat, autoplay), system integration (Now Playing, media keys), Keychain access, and `MockProvider` with sample data. |
 | `Sources/YouTubeMusicKit/` | YouTube Music: the InnerTube API, Google sign-in, stream resolution. |

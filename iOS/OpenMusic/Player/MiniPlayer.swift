@@ -5,8 +5,8 @@ import SwiftUI
 /// When the tab bar minimizes on scroll it shows inline, and Next drops out to make room.
 struct MiniPlayer: View {
     let namespace: Namespace.ID
+    var isInline = false
     @Environment(AppModel.self) private var model
-    @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
     var body: some View {
         let player = model.player
@@ -20,7 +20,7 @@ struct MiniPlayer: View {
                 Text(track?.title ?? "Not Playing")
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
-                if let artist = track?.artistLine, placement != .inline {
+                if let artist = track?.artistLine, !isInline {
                     Text(artist).font(.caption).foregroundStyle(.secondaryText).lineLimit(1)
                 }
             }
@@ -36,7 +36,7 @@ struct MiniPlayer: View {
             }
             .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
             .disabled(track == nil)
-            if placement != .inline {
+            if !isInline {
                 Button {
                     player.next()
                 } label: {
@@ -57,5 +57,25 @@ struct MiniPlayer: View {
         .sensoryFeedback(.impact(weight: .light), trigger: player.isPlaying)
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: "Open Now Playing") { model.presentNowPlaying() }
+    }
+}
+
+/// iOS 26 puts the mini player in the tab bar's bottom accessory.
+@available(iOS 26, *)
+private struct AccessoryMiniPlayer: View {
+    let namespace: Namespace.ID
+    @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+
+    var body: some View { MiniPlayer(namespace: namespace, isInline: placement == .inline) }
+}
+
+extension View {
+    @ViewBuilder func miniPlayerAccessory(namespace: Namespace.ID) -> some View {
+        if #available(iOS 26, *) {
+            tabBarMinimizeBehavior(.onScrollDown)
+                .tabViewBottomAccessory { AccessoryMiniPlayer(namespace: namespace) }
+        } else {
+            self
+        }
     }
 }

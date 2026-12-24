@@ -477,7 +477,7 @@ private struct QueueRow<Handle: Gesture>: View {
             if lifted {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(.white.opacity(0.12))
-                    .glassEffect(.regular, in: .rect(cornerRadius: 14, style: .continuous))
+                    .adaptiveGlass(in: .rect(cornerRadius: 14, style: .continuous))
                     .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.white.opacity(0.18), lineWidth: 0.5) }
                     .shadow(color: .black.opacity(0.28), radius: 14, y: 8)
                     .padding(.vertical, 2)

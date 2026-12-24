@@ -4,7 +4,7 @@ name: OpenMusic
 options:
   bundleIdPrefix: dev.openmusic
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "18.0"
   createIntermediateGroups: true
   developmentLanguage: en
 packages:
@@ -50,6 +50,12 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Split View and Slide Over need all four, and no UIRequiresFullScreen.
+        "UISupportedInterfaceOrientations~ipad":
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
         # openmusic:// carries the Clerk social sign-in callback (openmusic://oauth-callback), the Spotify custom-scheme
         # redirect and Debug self-test links.
@@ -67,7 +73,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.openmusic.OpenMusicMobile
         PRODUCT_NAME: OpenMusic
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # No Apple signing identity yet: sign to run locally (simulator).

@@ -14,7 +14,7 @@ The code uses the OpenMusic names: Swift modules (`OpenMusicCore`, `OpenMusicSyn
 
 | Path | What |
 | --- | --- |
-| `Package.swift` | Targets. macOS 15+, iOS 26+. |
+| `Package.swift` | Targets. macOS 15+, iOS 18+. |
 | `Sources/OpenMusicCore/Contracts/` | Models, `MusicProvider`, `PlaybackEngine`. The shared contract; changes to it are additive and ported to C#. |
 | `Sources/OpenMusicCore/Playback/` | `PlayerController` (queue, shuffle, repeat, autoplay), `AVPlaybackEngine`. |
 | `Sources/OpenMusicCore/System/` | Now Playing, media keys, queue persistence, audio device. |

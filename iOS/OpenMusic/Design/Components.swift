@@ -28,6 +28,8 @@ extension ShapeStyle where Self == Color {
 enum Metrics {
     static let gutter: CGFloat = 20
     static let card: CGFloat = 160
+    /// The widest a full-page card gets, so an iPad window shows several side by side.
+    static let wideCard: CGFloat = 400
     static let artistCircle: CGFloat = 120
     static let artworkRadius: CGFloat = 8
 }
@@ -74,7 +76,7 @@ struct Loader<Value: Sendable, Content: View>: View {
                     Text(message)
                 } actions: {
                     Button("Try Again") { Task { await run(force: true) } }
-                        .buttonStyle(.glass)
+                        .glassButton()
                 }
             case .loaded(let value):
                 content(value)
@@ -446,7 +448,7 @@ struct PlayShuffleButtons: View {
                     .frame(maxWidth: .infinity, minHeight: isShortScreen ? 22 : 30)
             }
         }
-        .buttonStyle(.glass)
+        .glassButton()
         .tint(.accentColor)
         .foregroundStyle(.tint)
         .controlSize(.large)
@@ -503,7 +505,7 @@ struct CollapsingTitle: ViewModifier {
             } action: { _, new in
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { shown = new }
             }
-            .scrollEdgeEffectHidden(clearsEdge && !shown, for: .top)
+            .topScrollEdgeHidden(clearsEdge && !shown)
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Text(title)

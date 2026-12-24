@@ -340,7 +340,7 @@ private struct ArtistContent: View {
                                 } label: {
                                     Image(systemName: "dot.radiowaves.left.and.right").font(.title3.weight(.semibold)).frame(width: 34, height: 34)
                                 }
-                                .buttonStyle(.glass)
+                                .glassButton()
                                 .buttonBorderShape(.circle)
                                 .accessibilityLabel("Start Radio")
                             }
@@ -352,7 +352,7 @@ private struct ArtistContent: View {
                                     .font(.title2)
                                     .frame(width: 40, height: 40)
                             }
-                            .buttonStyle(.glassProminent)
+                            .glassButton(prominent: true)
                             .buttonBorderShape(.circle)
                             .accessibilityLabel("Play")
                             .disabled(detail.topTracks.isEmpty)
